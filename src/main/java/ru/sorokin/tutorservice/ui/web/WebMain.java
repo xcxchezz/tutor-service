@@ -30,6 +30,8 @@ public final class WebMain {
         context.addServletMappingDecoded("/book", "booking", false);
         Tomcat.addServlet(context, "lessons", new LessonsServlet(services));
         context.addServletMappingDecoded("/lessons", "lessons", false);
+        Tomcat.addServlet(context, "manage", new CatalogManagementServlet(services));
+        context.addServletMappingDecoded("/manage", "manage", false);
 
         tomcat.start();
         Runtime.getRuntime().addShutdownHook(new Thread(() -> stop(tomcat)));

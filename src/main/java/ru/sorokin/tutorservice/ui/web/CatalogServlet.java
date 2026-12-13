@@ -72,7 +72,7 @@ final class CatalogServlet extends HttpServlet {
 
     private static String searchForm(List<Subject> subjects, long selected, String price) {
         if (subjects.isEmpty()) {
-            return "<p class=\"muted\">Добавь предметы и репетиторов в консоли, чтобы начать поиск.</p>";
+            return "<p><a href=\"/manage\">Добавить предметы и репетиторов</a></p>";
         }
         var options = new StringBuilder("<option value=\"\">Выбери предмет</option>");
         for (Subject subject : subjects) {

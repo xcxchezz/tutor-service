@@ -24,7 +24,7 @@ final class WebPage {
                     body { max-width: 760px; margin: auto; padding: 1.5rem; }
                     header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 1.25rem;
                              border-bottom: 1px solid #cad7dc; padding-bottom: .85rem; }
-                    nav { display: flex; gap: 1rem; }
+                    nav { display: flex; flex-wrap: wrap; gap: .75rem 1rem; }
                     main { padding-block: 1rem; }
                     h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); margin-block: .45em; }
                     h2 { font-size: 1.15rem; margin-block: 0 .4em; }
@@ -37,12 +37,19 @@ final class WebPage {
                     button { background: #09686a; color: #fff; cursor: pointer; border-color: #09686a; }
                     p { line-height: 1.5; }
                     .muted { color: #435868; }
+                    .manage-form { margin-top: .75rem; }
+                    fieldset { display: flex; flex-wrap: wrap; gap: .5rem 1rem;
+                               flex: 1 1 100%%; border: 0; padding: 0; margin: 0; }
+                    fieldset label { display: flex; align-items: center; flex: 0 1 auto; }
+                    legend { padding: 0; margin-bottom: .35rem; }
                   </style>
                 </head>
                 <body>
                   <header>
                     <a class="brand" href="/">Tutor Service</a>
-                    <nav aria-label="Разделы"><a href="/">Репетиторы</a><a href="/lessons">Занятия</a></nav>
+                    <nav aria-label="Разделы">
+                      <a href="/">Репетиторы</a><a href="/lessons">Занятия</a><a href="/manage">Управление</a>
+                    </nav>
                   </header>
                   <main><h1>%s</h1>%s</main>
                 </body>

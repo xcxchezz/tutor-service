@@ -43,7 +43,7 @@ final class ScheduleServlet extends HttpServlet {
                                HttpServletRequest request) {
         if (students.isEmpty()) {
             return "<p>Свободных слотов: " + slots.size()
-                    + ". Добавь ученика в консоли, чтобы записаться.</p>";
+                    + ". <a href=\"/manage#students\">Добавить ученика</a></p>";
         }
         var slotOptions = new StringBuilder();
         for (AvailabilitySlot slot : slots) {
