@@ -22,7 +22,9 @@ final class WebPage {
                   <style>
                     :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172635; background: #f2f6f7; }
                     body { max-width: 760px; margin: auto; padding: 1.5rem; }
-                    header { border-bottom: 1px solid #cad7dc; padding-bottom: .85rem; }
+                    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 1.25rem;
+                             border-bottom: 1px solid #cad7dc; padding-bottom: .85rem; }
+                    nav { display: flex; gap: 1rem; }
                     main { padding-block: 1rem; }
                     h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); margin-block: .45em; }
                     h2 { font-size: 1.15rem; margin-block: 0 .4em; }
@@ -38,7 +40,10 @@ final class WebPage {
                   </style>
                 </head>
                 <body>
-                  <header><a class="brand" href="/">Tutor Service</a></header>
+                  <header>
+                    <a class="brand" href="/">Tutor Service</a>
+                    <nav aria-label="Разделы"><a href="/">Репетиторы</a><a href="/lessons">Занятия</a></nav>
+                  </header>
                   <main><h1>%s</h1>%s</main>
                 </body>
                 </html>

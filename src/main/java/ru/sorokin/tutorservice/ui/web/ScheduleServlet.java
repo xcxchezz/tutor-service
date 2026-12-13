@@ -69,7 +69,7 @@ final class ScheduleServlet extends HttpServlet {
                   <label>Ученик <select name="studentId" required>%s</select></label>
                   <button type="submit">Записаться</button>
                 </form>
-                """.formatted(tutor.getLessonPrice().toPlainString(), BookingServlet.sessionToken(request),
+                """.formatted(tutor.getLessonPrice().toPlainString(), FormToken.forSession(request),
                 slotOptions, subjectOptions, studentOptions);
     }
 
