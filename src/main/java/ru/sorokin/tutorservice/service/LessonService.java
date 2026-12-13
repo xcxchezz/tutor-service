@@ -5,6 +5,7 @@ import ru.sorokin.tutorservice.repository.LessonRepository;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class LessonService {
 
@@ -21,27 +22,26 @@ public class LessonService {
     }
 
     public void confirmLesson(long id) {
-        Lesson lesson = getLesson(id);
-        lesson.confirm();
-        lessonRepository.save(lesson);
+        changeStatus(id, Lesson::confirm);
     }
 
     public void rejectLesson(long id) {
-        Lesson lesson = getLesson(id);
-        lesson.reject();
-        lessonRepository.save(lesson);
+        changeStatus(id, Lesson::reject);
     }
 
     public void cancelLesson(long id) {
-        Lesson lesson = getLesson(id);
-        lesson.cancel();
-        lessonRepository.save(lesson);
+        changeStatus(id, Lesson::cancel);
     }
 
     public void completeLesson(long id) {
+        changeStatus(id, Lesson::complete);
+    }
+
+    private void changeStatus(long id, Consumer<Lesson> transition) {
         Lesson lesson = getLesson(id);
-        lesson.complete();
-        lessonRepository.save(lesson);
+        var previousStatus = lesson.getStatus();
+        transition.accept(lesson);
+        lessonRepository.updateStatus(lesson, previousStatus);
     }
 
     public Lesson getLesson(long id) {

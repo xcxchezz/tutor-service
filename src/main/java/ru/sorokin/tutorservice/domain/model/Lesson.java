@@ -1,6 +1,7 @@
 package ru.sorokin.tutorservice.domain.model;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 public class Lesson {
 
@@ -14,6 +15,16 @@ public class Lesson {
 
     public Lesson(long id, long studentId, long slotId,
                   long subjectId, BigDecimal price) {
+        this(id, studentId, slotId, subjectId, price, LessonStatus.PENDING);
+    }
+
+    public static Lesson restore(long id, long studentId, long slotId, long subjectId,
+                                 BigDecimal price, LessonStatus status) {
+        return new Lesson(id, studentId, slotId, subjectId, price, status);
+    }
+
+    private Lesson(long id, long studentId, long slotId, long subjectId,
+                   BigDecimal price, LessonStatus status) {
 
         if (id <= 0 || studentId <= 0 || slotId <= 0 || subjectId <= 0) {
             throw new IllegalArgumentException("Invalid ID");
@@ -28,7 +39,7 @@ public class Lesson {
         this.slotId = slotId;
         this.subjectId = subjectId;
         this.price = price;
-        this.status = LessonStatus.PENDING;
+        this.status = Objects.requireNonNull(status, "status");
     }
 
     public void confirm() {
