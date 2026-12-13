@@ -4,6 +4,9 @@ import ru.sorokin.tutorservice.domain.model.Student;
 import ru.sorokin.tutorservice.domain.model.Subject;
 import ru.sorokin.tutorservice.domain.model.Tutor;
 import ru.sorokin.tutorservice.service.CatalogService;
+import ru.sorokin.tutorservice.service.StudentService;
+import ru.sorokin.tutorservice.service.SubjectService;
+import ru.sorokin.tutorservice.service.TutorService;
 import ru.sorokin.tutorservice.ui.cli.ConsoleInput;
 import ru.sorokin.tutorservice.ui.cli.ConsoleMenu;
 
@@ -15,10 +18,17 @@ import java.util.Set;
 public class CatalogCommands {
 
     private final CatalogService catalog;
+    private final StudentService students;
+    private final SubjectService subjects;
+    private final TutorService tutors;
     private final ConsoleInput console;
 
-    public CatalogCommands(CatalogService catalog, ConsoleInput console) {
+    public CatalogCommands(CatalogService catalog, StudentService students, SubjectService subjects,
+                           TutorService tutors, ConsoleInput console) {
         this.catalog = catalog;
+        this.students = students;
+        this.subjects = subjects;
+        this.tutors = tutors;
         this.console = console;
     }
 
@@ -40,20 +50,20 @@ public class CatalogCommands {
     private void addSubject() {
         String name = console.readString("Subject name: ");
 
-        Subject subject = catalog.addSubject(name);
+        Subject subject = subjects.addSubject(name);
 
         console.println("Subject added. ID: " + subject.getId());
     }
 
     private void showSubjects() {
-        List<Subject> subjects = catalog.getAllSubjects();
+        List<Subject> subjectList = subjects.getAllSubjects();
 
-        if (subjects.isEmpty()) {
+        if (subjectList.isEmpty()) {
             console.println("No subjects found");
             return;
         }
 
-        for (Subject subject : subjects) {
+        for (Subject subject : subjectList) {
             console.println(subject.getId() + ". " + subject.getName());
         }
     }
@@ -62,20 +72,20 @@ public class CatalogCommands {
         String firstName = console.readString("First name: ");
         String lastName = console.readString("Last name: ");
 
-        Student student = catalog.addStudent(firstName, lastName);
+        Student student = students.addStudent(firstName, lastName);
 
         console.println("Student added. ID: " + student.getId());
     }
 
     private void showStudents() {
-        List<Student> students = catalog.getAllStudents();
+        List<Student> studentList = students.getAllStudents();
 
-        if (students.isEmpty()) {
+        if (studentList.isEmpty()) {
             console.println("No students found");
             return;
         }
 
-        for (Student student : students) {
+        for (Student student : studentList) {
             console.println(student.getId() + ". "
                     + student.getFirstName() + " "
                     + student.getLastName());
@@ -99,7 +109,7 @@ public class CatalogCommands {
     private void updateTutor() {
         long id = console.readLong("Tutor ID: ");
 
-        catalog.getTutor(id);
+        tutors.getTutor(id);
 
         String firstName = console.readString("First name: ");
         String lastName = console.readString("Last name: ");
@@ -115,7 +125,7 @@ public class CatalogCommands {
     }
 
     private void showTutors() {
-        printTutors(catalog.getAllTutors());
+        printTutors(tutors.getAllTutors());
     }
 
     private void searchTutors() {

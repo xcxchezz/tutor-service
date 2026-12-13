@@ -3,7 +3,8 @@ package ru.sorokin.tutorservice.ui.command;
 import ru.sorokin.tutorservice.domain.model.AvailabilitySlot;
 import ru.sorokin.tutorservice.domain.model.Lesson;
 import ru.sorokin.tutorservice.service.LessonService;
-import ru.sorokin.tutorservice.service.ScheduleService;
+import ru.sorokin.tutorservice.service.AvailabilitySlotService;
+import ru.sorokin.tutorservice.service.BookingService;
 import ru.sorokin.tutorservice.ui.cli.ConsoleInput;
 import ru.sorokin.tutorservice.ui.cli.ConsoleMenu;
 
@@ -16,16 +17,19 @@ public class LessonCommands {
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     private final LessonService lessons;
-    private final ScheduleService schedule;
+    private final BookingService bookings;
+    private final AvailabilitySlotService slots;
     private final ConsoleInput console;
 
     public LessonCommands(
             LessonService lessons,
-            ScheduleService schedule,
+            BookingService bookings,
+            AvailabilitySlotService slots,
             ConsoleInput console) {
 
         this.lessons = lessons;
-        this.schedule = schedule;
+        this.bookings = bookings;
+        this.slots = slots;
         this.console = console;
     }
 
@@ -49,7 +53,7 @@ public class LessonCommands {
         long slotId = console.readLong("Slot ID: ");
         long subjectId = console.readLong("Subject ID: ");
 
-        Lesson lesson = lessons.bookLesson(studentId, slotId, subjectId);
+        Lesson lesson = bookings.bookLesson(studentId, slotId, subjectId);
 
         console.println("Lesson booked. ID: " + lesson.getId());
         console.println("Price: " + lesson.getPrice());
@@ -59,7 +63,7 @@ public class LessonCommands {
     private void confirmLesson() {
         long id = console.readLong("Lesson ID: ");
 
-        lessons.confirmLesson(id);
+        bookings.confirmLesson(id);
 
         console.println("Lesson confirmed");
     }
@@ -67,7 +71,7 @@ public class LessonCommands {
     private void rejectLesson() {
         long id = console.readLong("Lesson ID: ");
 
-        lessons.rejectLesson(id);
+        bookings.rejectLesson(id);
 
         console.println("Lesson rejected");
     }
@@ -75,7 +79,7 @@ public class LessonCommands {
     private void cancelLesson() {
         long id = console.readLong("Lesson ID: ");
 
-        lessons.cancelLesson(id);
+        bookings.cancelLesson(id);
 
         console.println("Lesson cancelled");
     }
@@ -83,7 +87,7 @@ public class LessonCommands {
     private void completeLesson() {
         long id = console.readLong("Lesson ID: ");
 
-        lessons.completeLesson(id);
+        bookings.completeLesson(id);
 
         console.println("Lesson completed");
     }
@@ -95,13 +99,13 @@ public class LessonCommands {
     private void showStudentLessons() {
         long studentId = console.readLong("Student ID: ");
 
-        printLessons(lessons.getStudentLessons(studentId));
+        printLessons(bookings.getStudentLessons(studentId));
     }
 
     private void showTutorLessons() {
         long tutorId = console.readLong("Tutor ID: ");
 
-        printLessons(lessons.getTutorLessons(tutorId));
+        printLessons(bookings.getTutorLessons(tutorId));
     }
 
     private void printLessons(List<Lesson> lessonList) {
@@ -111,7 +115,7 @@ public class LessonCommands {
         }
 
         for (Lesson lesson : lessonList) {
-            AvailabilitySlot slot = schedule.getSlot(lesson.getSlotId());
+            AvailabilitySlot slot = slots.getSlot(lesson.getSlotId());
 
             console.println(
                     "ID: " + lesson.getId()

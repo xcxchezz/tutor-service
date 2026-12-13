@@ -1,15 +1,18 @@
 package ru.sorokin.tutorservice;
 
-import ru.sorokin.tutorservice.domain.model.AvailabilitySlot;
-import ru.sorokin.tutorservice.domain.model.Lesson;
-import ru.sorokin.tutorservice.domain.model.Student;
-import ru.sorokin.tutorservice.domain.model.Subject;
-import ru.sorokin.tutorservice.domain.model.Tutor;
-import ru.sorokin.tutorservice.repository.Repository;
-import ru.sorokin.tutorservice.repository.memory.InMemoryRepository;
+import ru.sorokin.tutorservice.repository.memory.AvailabilitySlotInMemoryRepository;
+import ru.sorokin.tutorservice.repository.memory.LessonInMemoryRepository;
+import ru.sorokin.tutorservice.repository.memory.StudentInMemoryRepository;
+import ru.sorokin.tutorservice.repository.memory.SubjectInMemoryRepository;
+import ru.sorokin.tutorservice.repository.memory.TutorInMemoryRepository;
+import ru.sorokin.tutorservice.service.AvailabilitySlotService;
+import ru.sorokin.tutorservice.service.BookingService;
 import ru.sorokin.tutorservice.service.CatalogService;
 import ru.sorokin.tutorservice.service.LessonService;
 import ru.sorokin.tutorservice.service.ScheduleService;
+import ru.sorokin.tutorservice.service.StudentService;
+import ru.sorokin.tutorservice.service.SubjectService;
+import ru.sorokin.tutorservice.service.TutorService;
 import ru.sorokin.tutorservice.ui.cli.ConsoleInput;
 import ru.sorokin.tutorservice.ui.cli.ConsoleMenu;
 import ru.sorokin.tutorservice.ui.command.CatalogCommands;
@@ -21,50 +24,27 @@ import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) {
-        Repository<Subject> subjectRepository =
-                new InMemoryRepository<>(Subject::getId);
-
-        Repository<Student> studentRepository =
-                new InMemoryRepository<>(Student::getId);
-
-        Repository<Tutor> tutorRepository =
-                new InMemoryRepository<>(Tutor::getId);
-
-        Repository<AvailabilitySlot> slotRepository =
-                new InMemoryRepository<>(AvailabilitySlot::getId);
-
-        Repository<Lesson> lessonRepository =
-                new InMemoryRepository<>(Lesson::getId);
-
-        CatalogService catalogService = new CatalogService(
-                subjectRepository,
-                studentRepository,
-                tutorRepository
-        );
-
-        ScheduleService scheduleService = new ScheduleService(
-                slotRepository,
-                lessonRepository,
-                catalogService
-        );
-
-        LessonService lessonService = new LessonService(
-                lessonRepository,
-                catalogService,
-                scheduleService
-        );
+        var subjectService = new SubjectService(new SubjectInMemoryRepository());
+        var studentService = new StudentService(new StudentInMemoryRepository());
+        var tutorService = new TutorService(new TutorInMemoryRepository());
+        var slotService = new AvailabilitySlotService(new AvailabilitySlotInMemoryRepository());
+        var lessonService = new LessonService(new LessonInMemoryRepository());
+        var catalogService = new CatalogService(subjectService, tutorService);
+        var scheduleService = new ScheduleService(slotService, lessonService, tutorService);
+        var bookingService = new BookingService(lessonService, studentService, subjectService,
+                tutorService, slotService, scheduleService);
 
         try (Scanner scanner = new Scanner(System.in)) {
             ConsoleInput console = new ConsoleInput(scanner, System.out);
 
             CatalogCommands catalogCommands =
-                    new CatalogCommands(catalogService, console);
+                    new CatalogCommands(catalogService, studentService, subjectService, tutorService, console);
 
             ScheduleCommands scheduleCommands =
                     new ScheduleCommands(scheduleService, console);
 
             LessonCommands lessonCommands =
-                    new LessonCommands(lessonService, scheduleService, console);
+                    new LessonCommands(lessonService, bookingService, slotService, console);
 
             ConsoleMenu mainMenu = new ConsoleMenu("Tutor Service", console);
 
