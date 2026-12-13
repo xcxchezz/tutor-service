@@ -11,6 +11,10 @@ java {
     }
 }
 
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
 application {
     mainClass = 'ru.sorokin.tutorservice.Main'
 }
@@ -23,9 +27,18 @@ run {
     standardInput = System.in
 }
 dependencies {
+    implementation 'org.apache.tomcat.embed:tomcat-embed-core:10.1.63'
     runtimeOnly 'org.postgresql:postgresql:42.7.15'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+tasks.register('runWeb', JavaExec) {
+    group = 'application'
+    description = 'Запускает веб-интерфейс Tutor Service'
+    javaLauncher = javaToolchains.launcherFor(project.java.toolchain)
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ru.sorokin.tutorservice.ui.web.WebMain'
 }
 
 test {
