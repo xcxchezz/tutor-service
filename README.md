@@ -30,8 +30,12 @@
 
 ## Настройка PostgreSQL
 
-Создай пустую базу `tutor_service` и один раз выполни в ней
-[`schema.sql`](src/main/resources/db/schema.sql).
+При первой настройке создай базу `tutor_service` и один раз выполни в ней
+[`schema.sql`](src/main/resources/db/schema.sql). Если база уже настроена, используй её при следующих запусках.
+
+На Windows запусти `.\run-web.ps1`. Скрипт использует локальную базу
+`tutor_service` на порту 5432 и пользователя `postgres` по умолчанию.
+Если пароль ещё не задан в переменной окружения, скрипт запросит его при запуске.
 
 В PowerShell задай параметры подключения для текущего сеанса.
 Укажи свой порт и имя пользователя, если они отличаются от примера.
@@ -44,14 +48,16 @@ $env:TUTOR_DB_PASSWORD = [System.Net.NetworkCredential]::new(
 ).Password
 ```
 
-При заданном `TUTOR_DB_URL` данные сохраняются в PostgreSQL между запусками.
-При пустом `TUTOR_DB_URL` приложение использует InMemory-хранилище.
+При запуске консоль и веб-интерфейс проверяют подключение и наличие таблиц.
+Сообщение `Tutor Service storage: PostgreSQL (tutor_service)` показывает,
+что приложение подключилось к базе. Временное хранилище можно включить
+явно через `TUTOR_STORAGE=memory`. В этом режиме данные теряются при выходе.
 
 ## Запуск и тесты
 
 | Действие | Windows PowerShell | Linux / macOS |
 |---|---|---|
-| Веб-интерфейс | `./gradlew.bat runWeb` | `./gradlew runWeb` |
+| Веб-интерфейс | `.\run-web.ps1` | `./gradlew runWeb` |
 | Консоль | `./gradlew.bat run` | `./gradlew run` |
 | Тесты | `./gradlew.bat test` | `./gradlew test` |
 
